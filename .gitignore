@@ -1,0 +1,10 @@
+# 系统/Office 临时文件
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+
+# 备份与原型 demo(不上传)
+_backup_p1p4/
+_demo/
+
