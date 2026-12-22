@@ -2,7 +2,7 @@
 
 纯静态网页:上传 4 个 Excel,浏览器本地完成中奖资格审核并导出结果。**所有计算均在本地浏览器完成,文件不会上传到任何服务器**,可免费部署到 GitHub Pages。
 
-线上地址:<https://1echo2026.github.io/raffle-audit/>
+线上地址:<https://1echo2026.github.io/raffle-audit-Pro/>
 
 ## 文档导航
 

@@ -2557,9 +2557,10 @@
       return '<option value="' + rcAttr(p.key) + '"' + (p.key === cur ? ' selected' : '') + '>' + rcAttr(p.key) + '</option>';
     }).join('');
   }
-  function rcField(label, key, val, type, cls) {
+  function rcField(label, key, val, type, cls, help) {
     return '<label class="rc-field ' + (cls || '') + '"><span>' + label + '</span>'
-      + '<input type="' + (type || 'text') + '" data-k="' + key + '" value="' + rcAttr(val) + '"></label>';
+      + '<input type="' + (type || 'text') + '" data-k="' + key + '" value="' + rcAttr(val) + '">'
+      + (help ? '<i class="rc-help">' + help + '</i>' : '') + '</label>';
   }
   var ROLE_OPTS = [['top', '高门槛池'], ['normal', '普通池'], ['other', '其它奖池(按区间)'], ['none', '不参与自动判池']];
   function bandHint(p) {
@@ -2715,17 +2716,26 @@
     var h = [];
     var lvOrder = (cfg.levelParse || {}).order || [];
     h.push('<section class="rc-sec"><h5>1 · 基础参数</h5><div class="rc-grid" id="rcBase">');
-    h.push(rcField('版本号', '__version', cfg.version, 'text', ''));
-    h.push(rcField('最低订单金额(元)', 'minAmount', cfg.thresholds.minAmount, 'number', ''));
-    h.push(rcField('高门槛阈值(元)', 'threshold', cfg.thresholds.threshold, 'number', ''));
-    h.push(rcField('中奖期数', 'qishu', cfg.thresholds.qishu, 'text', ''));
-    h.push(rcField('活动周期名称', 'period', cfg.thresholds.period, 'text', ''));
-    h.push(rcField('绿码长度', 'greenCodeLength', cfg.thresholds.greenCodeLength, 'number', ''));
+    h.push(rcField('版本号', '__version', cfg.version, 'text', '',
+      '规则版本标识（默认 ' + (cfg.version || '2026.12.2') + '），每次调整口径建议手工改一下，便于历史记录里区分。'));
+    h.push(rcField('最低订单金额(元)', 'minAmount', cfg.thresholds.minAmount, 'number', '',
+      '小于该金额的订单不计入有效出单；两池配置下它是最低奖池区间的起点。'));
+    h.push(rcField('高门槛阈值(元)', 'threshold', cfg.thresholds.threshold, 'number', '',
+      '判废文案里的「2万」会按此值自动换算；两池配置下它是两池金额区间的分界点。'));
+    h.push(rcField('中奖期数', 'qishu', cfg.thresholds.qishu, 'text', '',
+      '导出的文件名、名单标题、话术里的 {期数} 都取这里（页面参数优先）。'));
+    h.push(rcField('活动周期名称', 'period', cfg.thresholds.period, 'text', '',
+      '同上，供 {周期} 占位符使用；留空时标题模板里的括号部分自动省略。'));
+    h.push(rcField('绿码长度', 'greenCodeLength', cfg.thresholds.greenCodeLength, 'number', '',
+      '绿色通道码长度，默认 8 位；改长度后已发出的旧绿码需重新生成。'));
     h.push('<label class="rc-field wide"><span>绿码字符集 <b class="rc-lock">🔒 已锁定</b></span>'
-      + '<input type="text" data-k="__charsetLocked" value="' + rcAttr(cfg.thresholds.greenCodeCharset || '') + '" readonly></label>');
-    h.push(rcField('有效渠道前缀', '__prefix', cfg.channelPrefix, 'text', 'wide'));
+      + '<input type="text" data-k="__charsetLocked" value="' + rcAttr(cfg.thresholds.greenCodeCharset || '') + '" readonly>'
+      + '<i class="rc-help">固定为「数字 + 大写字母」，界面上只读、不再支持修改，避免历史绿码识别错乱。</i></label>');
+    h.push(rcField('有效渠道前缀', '__prefix', cfg.channelPrefix, 'text', 'wide',
+      '用于判定「销售直推」有效订单；修改时会二次确认，保存后需重新审核才生效。'));
     h.push('<label class="rc-field wide"><span>获奖名单标题模板（{奖池} {期数} {周期}）</span>'
-      + '<input type="text" data-k="__titleTpl" value="' + rcAttr(cfg.titleTpl || '') + '"></label>');
+      + '<input type="text" data-k="__titleTpl" value="' + rcAttr(cfg.titleTpl || '') + '">'
+      + '<i class="rc-help">默认「{奖池}（{周期}）获奖名单」；奖池改名后标题自动跟随，周期留空时括号部分自动省略。</i></label>');
     h.push('</div></section>');
 
     h.push('<section class="rc-sec"><h5>2 · 奖池与渠道</h5>');
