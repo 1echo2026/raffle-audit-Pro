@@ -25,6 +25,28 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  /* 目录跳转：标题留出上边距、当前章节高亮、右下角返回目录 */
+  section.chapter,h3.sec{scroll-margin-top:20px}
+  .toc a.active{color:var(--blue);font-weight:600}
+  .toc a.active .n{background:var(--blue);color:#fff}
+  .back-toc{position:fixed;right:22px;bottom:24px;z-index:30;display:none;align-items:center;
+    gap:6px;padding:9px 15px;border-radius:999px;background:#fff;border:1px solid #dbe6f0;
+    box-shadow:0 8px 22px rgba(16,44,72,.14);color:#2b4a68;font-size:13px;text-decoration:none;cursor:pointer}
+  .back-toc.show{display:inline-flex}
+  .back-toc:hover{border-color:var(--blue);color:var(--blue)}
+  section.chapter,h3.sec,div.faq-item,.toc-card{scroll-margin-top:18px}
+  .toc a.active{color:var(--blue);font-weight:600}
+  .toc a.active .n{background:var(--blue);color:#fff}
+  .back-toc{
+    position:fixed;right:22px;bottom:26px;z-index:20;
+    display:flex;align-items:center;gap:6px;
+    padding:9px 14px;border-radius:999px;text-decoration:none;
+    background:#fff;color:#2a4763;font-size:13px;font-weight:600;
+    box-shadow:0 6px 20px rgba(23,54,84,.14);border:1px solid #e2eaf2;
+    transition:.2s;
+  }
+  .back-toc:hover{color:var(--blue);border-color:#bcd6ee;box-shadow:0 8px 24px rgba(23,54,84,.2);transform:translateY(-1px)}
+  @media (max-width:640px){.back-toc{right:14px;bottom:16px;padding:8px 12px;font-size:12px}}
   body{
     font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",sans-serif;
     color:var(--ink);
@@ -268,7 +290,7 @@
 </header>
 
 <!-- ================= 目录 ================= -->
-<div class="toc-card wrap" style="max-width:892px">
+<div class="toc-card wrap" id="toc" style="max-width:892px">
   <h2>目录</h2>
   <ol class="toc" style="list-style:none">
     <li><a href="#c1"><span class="n">1</span>工具简介与数据安全</a></li>
@@ -842,5 +864,65 @@
 </footer>
 
 </main>
+
+<script>
+/* 目录跳转：点击平滑滚到对应章节 + 滚动时高亮当前章节 + 返回目录 */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  if (!links.length) return;
+  var items = [];
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    var el = id ? document.getElementById(id) : null;
+    if (el) items.push({a: a, id: id, el: el});
+  });
+  var byId = {};
+  items.forEach(function (it) { byId[it.id] = it; });
+
+  function setActive(id) {
+    items.forEach(function (it) { it.a.classList.toggle('active', it.id === id); });
+  }
+  function scrollToY(y) {
+    window.scrollTo({top: y, behavior: 'smooth'});
+  }
+  function jump(id, push) {
+    var it = byId[id];
+    if (!it) return false;
+    scrollToY(it.el.getBoundingClientRect().top + window.pageYOffset - 16);
+    if (push) history.replaceState(null, '', '#' + id);
+    setActive(id);
+    return true;
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = (a.getAttribute('href') || '').replace('#', '');
+      if (jump(id, true)) e.preventDefault();
+    });
+  });
+
+  var back = document.createElement('a');
+  back.className = 'back-toc';
+  back.href = '#toc';
+  back.textContent = '↑ 返回目录';
+  back.addEventListener('click', function (e) {
+    e.preventDefault();
+    var toc = document.getElementById('toc');
+    scrollToY(toc ? toc.getBoundingClientRect().top + window.pageYOffset - 16 : 0);
+  });
+  document.body.appendChild(back);
+
+  function spy() {
+    var cur = items.length ? items[0].id : '';
+    items.forEach(function (it) {
+      if (it.el.getBoundingClientRect().top <= 120) cur = it.id;
+    });
+    if (cur) setActive(cur);
+    back.classList.toggle('show', window.pageYOffset > 600);
+  }
+  window.addEventListener('scroll', spy, {passive: true});
+  spy();
+  if (location.hash) jump(location.hash.replace('#', ''), false);
+})();
+</script>
 </body>
 </html>
