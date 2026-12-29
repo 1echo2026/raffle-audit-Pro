@@ -466,30 +466,10 @@ body.resizing-cols, body.resizing-cols * {
 .tool-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(11,119,181,.28); }
 .tool-btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; box-shadow: 0 4px 12px rgba(11,119,181,.36); }
 .tool-btn.primary .tb-ico { color: #fff; }
-/* 开始审核:紧跟五个方块排在同一行末尾,宽度对齐「展开规则」浅蓝按钮(91px),高度随行拉伸 */
-.tool-row .tool-btn-run { width: 91px; min-width: 91px; padding: 0; border-radius: 8px; gap: 6px; }
-.tool-row .tool-btn-run .tb-ico { width: 15px; flex: 0 0 15px; }
-.tool-row .tool-btn-run .tb-ico svg { width: 15px; height: 15px; }
-.tb-pop { position: relative; display: inline-flex; }
-.tb-pop #greenCodesBox {
-  position: absolute; top: 100%; left: 0; z-index: 40; width: 300px; margin: 0;
-  padding-top: 10px;
-  opacity: 0; visibility: hidden; transform: translateY(-4px);
-  transition: opacity .15s, transform .15s, visibility .15s;
-}
-/* 悬停按钮时浮现规则气泡;有码时列表常显 */
-.tb-pop:hover #greenCodesBox:not(.has-codes),
-.tb-pop #greenCodesBox.has-codes {
-  opacity: 1; visibility: visible; transform: translateY(0);
-}
-.tb-pop #greenCodesBox.has-codes {
-  width: auto; min-width: 380px; max-width: 640px;
-  background: #f8fcff; border: 1px solid var(--card-border); border-radius: 10px; padding: 10px 12px;
-  box-shadow: 0 8px 24px rgba(15,35,55,.14);
-}
-/* 折叠态:只留标题与展开按钮,面板收窄 */
-.tb-pop #greenCodesBox.has-codes.collapsed { min-width: 210px; max-width: 260px; padding: 8px 10px; }
-.tb-pop #greenCodesBox.has-codes.collapsed .gc-head { flex-wrap: nowrap; }
+/* 开始审核:与其它工具按钮(含「规则配置」)同宽,高度随行拉伸 */
+.tool-row .tool-btn-run { width: auto; min-width: 138px; }
+/* 绿色通道码弹窗内的列表 */
+.modal-body .green-codes { margin: 0; }
 /* 深色提示气泡(暂无绿色通道码) */
 .gc-tip {
   position: relative;

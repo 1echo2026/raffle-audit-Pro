@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中奖名单审核工具 · 进阶/巅峰奖池(9.9-9.16)</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261229">
 </head>
 <body>
 <header class="topbar">
@@ -180,12 +180,9 @@
       <button id="btnHistory" class="btn plain tool-btn">
         <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>本地记录
       </button>
-      <span class="tb-pop">
-        <button id="btnGenGreen" class="btn plain tool-btn">
-          <span class="tb-ico"><span class="tb-dot"></span></span>生成绿色通道码
-        </button>
-        <div id="greenCodesBox" class="green-codes"></div>
-      </span>
+      <button id="btnGenGreen" class="btn plain tool-btn">
+        <span class="tb-ico"><span class="tb-dot"></span></span>生成绿色通道码
+      </button>
       <a class="btn plain tool-btn" href="templates.html">
         <span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
         <span class="tb-text">编辑话术模板<small>独立页面</small></span>
@@ -266,6 +263,19 @@
       <span class="muted">手动指定的列会记住,下次自动复用;「恢复自动识别」可清除。</span>
       <button type="button" class="btn plain" id="cmReset">↺ 恢复自动识别</button>
       <button type="button" class="btn primary" id="cmConfirm">✓ 确认并开始审核</button>
+    </div>
+  </div>
+</div>
+
+<!-- 绿色通道码弹窗 -->
+<div id="greenModal" class="modal-mask" style="display:none">
+  <div class="modal-box small">
+    <div class="modal-head">
+      <span>🟢 绿色通道码</span>
+      <button type="button" id="greenModalClose" class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="greenCodesBox" class="green-codes"></div>
     </div>
   </div>
 </div>
@@ -422,11 +432,11 @@
   </aside>
 </div>
 
-<script src="assets/xlsx.bundle.js"></script>
-<script src="assets/rule-config.js"></script>
-<script src="assets/audit-core.js"></script>
-<script src="assets/templates-core.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/xlsx.bundle.js?v=20261229"></script>
+<script src="assets/rule-config.js?v=20261229"></script>
+<script src="assets/audit-core.js?v=20261229"></script>
+<script src="assets/templates-core.js?v=20261229"></script>
+<script src="assets/app.js?v=20261229"></script>
 <script>
 document.querySelectorAll('.tab').forEach(function (t) {
   t.addEventListener('click', function () {
