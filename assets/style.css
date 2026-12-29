@@ -165,13 +165,6 @@ body {
 }
 
 /* 异常话术模板 */
-.tpl-title { display: flex; align-items: center; gap: 10px; font-size: 17px; margin: 18px 0 14px; color: #17324a; }
-.title-ico {
-  flex: 0 0 30px; width: 30px; height: 30px; border-radius: 8px;
-  background: var(--sky-100); color: var(--accent);
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.title-ico svg { width: 16px; height: 16px; }
 .tpl-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
 .tpl-row { display: flex; align-items: flex-start; gap: 10px; }
 .tpl-row .tpl-name {
@@ -461,6 +454,7 @@ body.resizing-cols, body.resizing-cols * {
   background: #fff; border: 1px solid #e7eef5; border-radius: 10px;
   box-shadow: 0 1px 3px rgba(16,58,86,.08);
   font-size: 13.5px; color: #334155; text-decoration: none;
+  font-family: inherit;
 }
 .tool-btn:hover { background: var(--sky-50); border-color: var(--sky-200); color: var(--accent); transform: translateY(-1px); box-shadow: 0 3px 8px rgba(11,119,181,.12); }
 .tool-btn .tb-ico { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; color: #64748b; flex: 0 0 18px; }
@@ -468,10 +462,15 @@ body.resizing-cols, body.resizing-cols * {
 .tool-btn:hover .tb-ico { color: var(--accent); }
 .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }
 .tb-text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
-.tb-text small { font-size: 11px; font-weight: normal; color: #94a3b8; }
+.tb-text small { font-size: 13.5px; font-weight: inherit; color: #94a3b8; line-height: 1.3; }
 .tool-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(11,119,181,.28); }
 .tool-btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; box-shadow: 0 4px 12px rgba(11,119,181,.36); }
 .tool-btn.primary .tb-ico { color: #fff; }
+.tool-row-run { margin-top: 12px; }
+/* 开始审核:宽高对齐「展开规则」浅蓝按钮(91×33,圆角8) */
+.tool-row-run .tool-btn { width: 91px; min-width: 91px; height: 33px; padding: 0; border-radius: 8px; gap: 6px; }
+.tool-row-run .tool-btn .tb-ico { width: 15px; flex: 0 0 15px; }
+.tool-row-run .tool-btn .tb-ico svg { width: 15px; height: 15px; }
 .tb-pop { position: relative; display: inline-flex; }
 .tb-pop #greenCodesBox {
   position: absolute; top: 100%; left: 0; z-index: 40; width: 300px; margin: 0;
