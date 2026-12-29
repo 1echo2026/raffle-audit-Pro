@@ -398,6 +398,46 @@
     return {level: lv, name: name || s};
   }
 
+  // 一人多奖项拆分: "二等奖：脆升升礼包；四等奖：名创优品暖身贴"
+  //   → [{level:2, name:'脆升升礼包'}, {level:4, name:'名创优品暖身贴'}]
+  // 只有出现 2 个及以上等级标记时才视为多奖项;无等级的片段并入上一奖项名称(避免把"礼包、签名照"拆开)
+  function splitPrizeAwards(text, levelParse) {
+    var s = str(text).trim();
+    if (!s) return [];
+    var out = [];
+    s.split(/[；;\/\n\r]+/).forEach(function (seg) {
+      var t = seg.trim();
+      if (!t) return;
+      var pp = parsePrizeText(t, levelParse);
+      if (pp.level) out.push({level: pp.level, name: pp.name});
+      else if (out.length) out[out.length - 1].name += '；' + t;
+      else out.push({level: null, name: t});
+    });
+    return out;
+  }
+
+  // 一人多奖项展开成多条记录(单奖项原样返回);levelParse 用于兜底再拆(手工改过奖品名称的场景)
+  function expandAwardRecords(s, levelParse) {
+    var aw = (s && s.prize_awards && s.prize_awards.length > 1) ? s.prize_awards : null;
+    if (!aw) {
+      var nm = str(s && s.prize_name);
+      if (nm && /[；;]/.test(nm)) {
+        var sp = splitPrizeAwards(nm, levelParse);
+        if (sp.length > 1) aw = sp;
+      }
+    }
+    if (!aw) return [s];
+    return aw.map(function (a) {
+      var rec = {};
+      for (var k in s) { if (Object.prototype.hasOwnProperty.call(s, k)) rec[k] = s[k]; }
+      rec.prize_level = a.level || s.prize_level;
+      rec.prize_name = a.name;
+      rec.prize_awards = [a];
+      rec.multi_award = true;
+      return rec;
+    });
+  }
+
   // ==================== 列映射 ====================
   // 表头归一化:去所有空白、去全角/半角括号与标点、转小写
   function normHeader(v) {
@@ -642,7 +682,9 @@
     for (var i = start; i < rows.length; i++) {
       var row = rows[i] || [];
       var rawPhone = iPh == null ? '' : row[iPh];
-      var pp = parsePrizeText(iPz == null ? '' : row[iPz], LP);
+      var rawPrize = iPz == null ? '' : str(row[iPz]);
+      var awards = splitPrizeAwards(rawPrize, LP);
+      var pp = awards.length ? awards[0] : {level: null, name: ''};
       var cp = cleanPhone(rawPhone);
       var rawSubmit = iSt == null ? '' : row[iSt];
       var dt = parseDt(rawSubmit);
@@ -656,7 +698,9 @@
         nickname: iNk == null ? '' : str(row[iNk]),
         avatar: iAv == null ? '' : str(row[iAv]),
         prize_level: pp.level,
-        prize_name: pp.name,
+        prize_name: awards.length > 1 ? rawPrize : pp.name,
+        prize_awards: awards.length > 1 ? awards : null,
+        // 一人多奖项:prize_name 保留原始整串(单量名单/排行明细可见全部奖项),名单与明细按奖项展开
         submit_time_raw: dt ? fmtDt(dt) : str(rawSubmit),
         submit_dt: dt,
         base: iBs == null ? '' : str(row[iBs]),
@@ -741,18 +785,21 @@
     row.prize_name = s.prize_name || '';
     return row;
   }
-  function groupOnePool(list, poolCfg, useLevel, subDims, byChannel, opts, levelOrder) {
+  function groupOnePool(list, poolCfg, useLevel, subDims, byChannel, opts, levelOrder, levelParse) {
     var maxLevel = parseInt(poolCfg.maxLevel, 10);
     if (!(maxLevel >= 1)) maxLevel = levelOrder.length;
     var buckets = {}, ungraded = [];
     (list || []).forEach(function (s) {
       if (s.pool !== poolCfg.key) return;
-      var lv = s.prize_level;
-      if (useLevel && lv && lv >= 1 && lv <= maxLevel && lv === Math.floor(lv)) {
-        (buckets[lv] = buckets[lv] || []).push(s);
-      } else {
-        ungraded.push(s);
-      }
+      // 一人多奖项:拆成多条,分别落到各自等级(单奖项不受影响)
+      expandAwardRecords(s, levelParse).forEach(function (rec) {
+        var lv = rec.prize_level;
+        if (useLevel && lv && lv >= 1 && lv <= maxLevel && lv === Math.floor(lv)) {
+          (buckets[lv] = buckets[lv] || []).push(rec);
+        } else {
+          ungraded.push(rec);
+        }
+      });
     });
     var out = [];
     // 已配置奖品选项时,同一等级内按选项顺序分块(未配置则保持首现顺序,与改造前一致)
@@ -835,7 +882,7 @@
     var levelOrder = levelOrderOf(R);
     var out = {};
     orderedPools(R).forEach(function (p) {
-      out[p.key] = groupOnePool(list, p, useLevel, subDims, byChannel, opts, levelOrder);
+      out[p.key] = groupOnePool(list, p, useLevel, subDims, byChannel, opts, levelOrder, R.levelParse);
     });
     return out;
   }
@@ -1693,7 +1740,8 @@
     maskPhone: maskPhone,
     findGreenCode: findGreenCode,
     stripGreenCode: stripGreenCode,
-    parsePrizeText: parsePrizeText
+    parsePrizeText: parsePrizeText,
+    splitPrizeAwards: splitPrizeAwards
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.AuditCore = api;

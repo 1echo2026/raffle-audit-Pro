@@ -1575,7 +1575,8 @@
     return {
       form_i: s.form_i, pool: s.pool, nickname: s.nickname, win_nickname: s.win_nickname,
       base: s.base, real_name: s.real_name, phone: s.phone, phone_format_ok: s.phone_format_ok,
-      prize_level: s.prize_level, prize_name: s.prize_name, submit_time_raw: s.submit_time_raw,
+      prize_level: s.prize_level, prize_name: s.prize_name, prize_awards: s.prize_awards || null,
+      submit_time_raw: s.submit_time_raw,
       expected_pool: s.expected_pool, invalid_reasons: s.invalid_reasons, remark: s.remark,
       abnormal_type: s.abnormal_type, green_code: s.green_code, green_note: s.green_note,
       channel_code: s.channel_code, audit_result: s.audit_result, fail_from_valid: !!s.fail_from_valid,

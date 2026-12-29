@@ -462,15 +462,14 @@ body.resizing-cols, body.resizing-cols * {
 .tool-btn:hover .tb-ico { color: var(--accent); }
 .tb-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; display: inline-block; }
 .tb-text { display: inline-flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
-.tb-text small { font-size: 13.5px; font-weight: inherit; color: #94a3b8; line-height: 1.3; }
+.tb-text small { font-size: 13.5px; font-weight: inherit; color: inherit; line-height: 1.3; }
 .tool-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(11,119,181,.28); }
 .tool-btn.primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #fff; box-shadow: 0 4px 12px rgba(11,119,181,.36); }
 .tool-btn.primary .tb-ico { color: #fff; }
-.tool-row-run { margin-top: 12px; }
-/* 开始审核:宽高对齐「展开规则」浅蓝按钮(91×33,圆角8) */
-.tool-row-run .tool-btn { width: 91px; min-width: 91px; height: 33px; padding: 0; border-radius: 8px; gap: 6px; }
-.tool-row-run .tool-btn .tb-ico { width: 15px; flex: 0 0 15px; }
-.tool-row-run .tool-btn .tb-ico svg { width: 15px; height: 15px; }
+/* 开始审核:紧跟五个方块排在同一行末尾,宽度对齐「展开规则」浅蓝按钮(91px),高度随行拉伸 */
+.tool-row .tool-btn-run { width: 91px; min-width: 91px; padding: 0; border-radius: 8px; gap: 6px; }
+.tool-row .tool-btn-run .tb-ico { width: 15px; flex: 0 0 15px; }
+.tool-row .tool-btn-run .tb-ico svg { width: 15px; height: 15px; }
 .tb-pop { position: relative; display: inline-flex; }
 .tb-pop #greenCodesBox {
   position: absolute; top: 100%; left: 0; z-index: 40; width: 300px; margin: 0;

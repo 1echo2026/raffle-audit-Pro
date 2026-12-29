@@ -264,7 +264,13 @@
     .hero h1{font-size:28px}
     .mini-grid{grid-template-columns:1fr}
   }
+  /* 返回审核页面按钮(固定在左上角) */
+  .back-home{position:fixed;top:14px;left:14px;z-index:99;display:inline-flex;align-items:center;gap:6px;
+    padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #d7e6f2;color:#0b77b5;
+    font-size:13px;font-weight:bold;text-decoration:none;box-shadow:0 4px 14px rgba(15,35,55,.12)}
+  .back-home:hover{background:#f2faff;border-color:#9dcbe8;color:#0b5f96}
   @media print{
+    .back-home{display:none}
     body{background:#fff;font-size:12px}
     .hero{padding:36px 0}
     .toc-card{box-shadow:none;break-inside:avoid}
@@ -274,6 +280,8 @@
 </style>
 </head>
 <body>
+
+<a class="back-home" href="index.html">← 返回审核页面</a>
 
 <!-- ================= 封面 ================= -->
 <header class="hero">
@@ -482,7 +490,7 @@
 <!-- ================= 5 ================= -->
 <section class="chapter" id="c5">
   <div class="ch-head"><span class="ch-num">5</span><h2>审核前的工具按钮<span class="ch-en">TOOLBAR</span></h2></div>
-  <p>参数区下方的工具栏共 6 个按钮，分两行：第一行依次是 <span class="ui gray">列映射确认</span>、<span class="ui gray">本地记录</span>、<span class="ui gray">生成绿色通道码</span>、<span class="ui">编辑话术模板</span>、<span class="ui gray">⚙ 规则配置</span>；第二行单独一个蓝色主按钮 <span class="ui">▶ 开始审核</span>，宽高与小号浅蓝按钮一致。鼠标悬停在 <span class="ui">生成绿色通道码</span> 上还会出现规则提示气泡：</p>
+  <p>参数区下方的工具栏共 6 个按钮，排在同一行：依次是 <span class="ui gray">列映射确认</span>、<span class="ui gray">本地记录</span>、<span class="ui gray">生成绿色通道码</span>、<span class="ui">编辑话术模板</span>、<span class="ui gray">⚙ 规则配置</span>、<span class="ui">▶ 开始审核</span>（蓝色主按钮，位于该行最右，宽度与「展开规则」浅蓝按钮一致、高度与该行方块齐平）。鼠标悬停在 <span class="ui">生成绿色通道码</span> 上还会出现规则提示气泡：</p>
 
   <figure class="shot">
     <img src="使用说明-img/05_green_tip.png" alt="话术工具栏五个按钮与绿码悬停提示">
@@ -511,7 +519,7 @@
   <ul class="dot">
     <li><span class="ui">列映射确认</span>：手动打开列映射弹窗，检查 / 修改每个字段对应 Excel 的哪一列（详见第 6 章）；</li>
     <li><span class="ui">本地记录</span>：快速打开结果区的「历史记录」页签（需已有一次审核结果），存档的加载、命名等操作见 <b>9.5</b>；</li>
-    <li><span class="ui">▶ 开始审核</span>：位于五个方块下方、单独占一行的蓝色主按钮，确认参数无误后点击即开始计算。<b>每次点击也会自动把当前结果存档一条。</b></li>
+    <li><span class="ui">▶ 开始审核</span>：工具栏该行最右侧的蓝色主按钮，确认参数无误后点击即开始计算。<b>每次点击也会自动把当前结果存档一条。</b></li>
     <li><span class="ui">⚙ 规则配置</span>：打开规则配置抽屉，调整判池/判废口径、文案、分组与等级解析，详见<b>第 12 章</b>。默认配置下结果与旧版完全一致。</li>
   </ul>
 </section>
